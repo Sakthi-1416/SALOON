@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noir & Grace — Premium Salon, Kanyakumari</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96E;
+    --cream: #F5EDD8;
+    --black: #080808;
+    --dark: #111111;
+    --mid: #1A1A1A;
+    --text: #CCCCCC;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: all 0.15s ease;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 28px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .logo span { color: var(--cream); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.05) 0%, transparent 50%),
+      var(--black);
+  }
+  /* Diagonal lines decoration */
+  .hero-lines {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(201,168,76,0.03) 0px,
+      rgba(201,168,76,0.03) 1px,
+      transparent 1px,
+      transparent 60px
+    );
+  }
+  .hero-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1.2s ease both;
+  }
+  .hero-tag {
+    font-size: 10px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(72px, 10vw, 140px);
+    font-weight: 300;
+    line-height: 0.9;
+    color: var(--cream);
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-subtitle {
+    font-size: 11px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 60px;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s ease both;
+  }
+  .hero-cta {
+    display: inline-block;
+    padding: 16px 50px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s ease both;
+  }
+  .hero-cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+    z-index: -1;
+  }
+  .hero-cta:hover { color: var(--black); }
+  .hero-cta:hover::before { transform: translateX(0); }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0;
+    animation: fadeUp 1s 1.4s ease both;
+  }
+  .scroll-hint span { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: pulse 2s infinite;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 18px 0;
+    overflow: hidden;
+    background: var(--mid);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 60px;
+    white-space: nowrap;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 20px;
+  }
+  .marquee-item::after { content: '◆'; font-size: 8px; color: rgba(201,168,76,0.4); }
+
+  /* SERVICES */
+  .section { padding: 120px 60px; }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 60px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .service-card {
+    background: var(--mid);
+    padding: 50px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+    cursor: none;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.5s ease;
+  }
+  .service-card:hover { background: #1D1D1D; }
+  .service-card:hover::before { width: 100%; }
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 60px;
+    color: rgba(201,168,76,0.08);
+    position: absolute;
+    top: 20px; right: 30px;
+    line-height: 1;
+  }
+  .service-icon { font-size: 28px; margin-bottom: 24px; }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+  .service-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(204,204,204,0.6);
+    margin-bottom: 24px;
+  }
+  .service-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--gold);
+  }
+
+  /* ABOUT SPLIT */
+  .about-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 70vh;
+  }
+  .about-image-side {
+    background: var(--mid);
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-art {
+    width: 100%; height: 100%;
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 30% 70%, rgba(201,168,76,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 70% 30%, rgba(201,168,76,0.08) 0%, transparent 40%),
+      #141414;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 200px;
+    color: rgba(201,168,76,0.06);
+    font-style: italic;
+  }
+  .about-art-text {
+    position: relative; z-index: 2;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 130px;
+    color: rgba(201,168,76,0.12);
+    letter-spacing: 10px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+  .about-content-side {
+    padding: 100px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--dark);
+  }
+  .about-content-side p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: rgba(245,237,216,0.7);
+    margin-bottom: 30px;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 50px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding-top: 40px;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 50px;
+    color: var(--gold);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(204,204,204,0.5);
+    margin-top: 6px;
+  }
+
+  /* GALLERY */
+  .gallery-section { background: var(--mid); padding: 120px 60px; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 300px 300px;
+    gap: 3px;
+    margin-top: 60px;
+  }
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    background: var(--dark);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gallery-item:first-child { grid-row: span 2; }
+  .gallery-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    transition: transform 0.6s ease;
+  }
+  .gallery-item:hover .gallery-inner { transform: scale(1.05); }
+  .gallery-placeholder {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 32px);
+    font-style: italic;
+    color: rgba(201,168,76,0.25);
+    text-align: center;
+    padding: 20px;
+  }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,8,8,0.8) 0%, transparent 60%);
+    display: flex; align-items: flex-end;
+    padding: 24px;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  /* Fake colored backgrounds for gallery items */
+  .g1 { background: linear-gradient(135deg, #1a1512 0%, #251e10 100%); }
+  .g2 { background: linear-gradient(135deg, #131313 0%, #1e1a16 100%); }
+  .g3 { background: linear-gradient(135deg, #0f0f0f 0%, #1a1500 100%); }
+  .g4 { background: linear-gradient(135deg, #141414 0%, #1d1a10 100%); }
+  .g5 { background: linear-gradient(135deg, #111111 0%, #1a160a 100%); }
+
+  /* TESTIMONIALS */
+  .testimonials { padding: 120px 60px; background: var(--black); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 60px;
+  }
+  .testimonial-card {
+    background: var(--mid);
+    padding: 40px;
+    border-left: 2px solid var(--gold);
+    position: relative;
+  }
+  .testimonial-quote {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: rgba(201,168,76,0.1);
+    position: absolute;
+    top: 10px; right: 20px;
+    line-height: 1;
+  }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.8;
+    color: rgba(245,237,216,0.7);
+    margin-bottom: 24px;
+  }
+  .testimonial-author {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .testimonial-stars {
+    color: var(--gold);
+    margin-bottom: 16px;
+    font-size: 12px;
+    letter-spacing: 3px;
+  }
+
+  /* BOOKING */
+  .booking-section {
+    background: var(--mid);
+    padding: 120px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .booking-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .booking-section .section-title { margin-bottom: 20px; }
+  .booking-desc {
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: rgba(204,204,204,0.6);
+    margin-bottom: 50px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .booking-form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 800px;
+    margin: 0 auto 30px;
+    position: relative; z-index: 2;
+  }
+  .booking-form input, .booking-form select {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--cream);
+    padding: 16px 20px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .booking-form input:focus, .booking-form select:focus { border-color: var(--gold); }
+  .booking-form select { cursor: none; }
+  .booking-form select option { background: var(--dark); }
+  .booking-submit {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 16px 60px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 4px;
+    cursor: none;
+    transition: all 0.3s;
+    position: relative; z-index: 2;
+  }
+  .booking-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* CONTACT */
+  .contact-section {
+    padding: 120px 60px;
+    background: var(--dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    margin-top: 36px;
+  }
+  .contact-info p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: rgba(204,204,204,0.6);
+  }
+  .contact-info a { color: rgba(204,204,204,0.6); text-decoration: none; transition: color 0.3s; }
+  .contact-info a:hover { color: var(--gold); }
+  .map-placeholder {
+    background: var(--mid);
+    height: 350px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(201,168,76,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .map-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(201,168,76,0.1) 0%, transparent 70%);
+  }
+  .map-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: rgba(201,168,76,0.4);
+    text-align: center;
+    position: relative; z-index: 2;
+  }
+  .map-pin { font-size: 40px; display: block; margin-bottom: 10px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 50px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 6px;
+    color: var(--gold);
+  }
+  .footer-copy {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(204,204,204,0.3);
+  }
+  .social-links { display: flex; gap: 20px; }
+  .social-links a {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s;
+  }
+  .social-links a:hover { background: var(--gold); color: var(--black); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 20px 30px; }
+    .nav-links { display: none; }
+    .section { padding: 80px 30px; }
+    .services-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .about-section { grid-template-columns: 1fr; }
+    .about-image-side { height: 300px; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:first-child { grid-row: span 1; }
+    .booking-form { grid-template-columns: 1fr; }
+    .contact-section { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#"><span>Noir</span> & Grace</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#booking">Book Now</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Premier Luxury Salon — Kanyakumari</p>
+    <h1 class="hero-title">Where Beauty<br><em>Transcends</em></h1>
+    <p class="hero-subtitle">The Art of Transformation</p>
+    <a href="#booking" class="hero-cta">Book Your Experience</a>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item">Hair Styling</div>
+    <div class="marquee-item">Skin Care</div>
+    <div class="marquee-item">Bridal Makeup</div>
+    <div class="marquee-item">Threading & Waxing</div>
+    <div class="marquee-item">Hair Coloring</div>
+    <div class="marquee-item">Nail Art</div>
+    <div class="marquee-item">Facials</div>
+    <div class="marquee-item">Spa Treatments</div>
+    <div class="marquee-item">Hair Styling</div>
+    <div class="marquee-item">Skin Care</div>
+    <div class="marquee-item">Bridal Makeup</div>
+    <div class="marquee-item">Threading & Waxing</div>
+    <div class="marquee-item">Hair Coloring</div>
+    <div class="marquee-item">Nail Art</div>
+    <div class="marquee-item">Facials</div>
+    <div class="marquee-item">Spa Treatments</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-label reveal">Our Services</div>
+  <h2 class="section-title reveal">Crafted for<br><em>Your Beauty</em></h2>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-icon">✂️</div>
+      <h3 class="service-name">Hair Styling</h3>
+      <p class="service-desc">Expert cuts, blowouts, and styling crafted to perfectly frame your features and reflect your unique personality.</p>
+      <div class="service-price">From ₹299</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <div class="service-icon">🎨</div>
+      <h3 class="service-name">Hair Coloring</h3>
+      <p class="service-desc">Global color, highlights, balayage, and ombré using premium products for vibrant, long-lasting results.</p>
+      <div class="service-price">From ₹799</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <div class="service-icon">💄</div>
+      <h3 class="service-name">Bridal Makeup</h3>
+      <p class="service-desc">Flawless, photography-ready bridal looks tailored to South Indian traditions and modern elegance.</p>
+      <div class="service-price">From ₹2999</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <div class="service-icon">✨</div>
+      <h3 class="service-name">Facial & Skin Care</h3>
+      <p class="service-desc">Rejuvenating facials, clean-ups, and skin treatments using advanced techniques and quality products.</p>
+      <div class="service-price">From ₹499</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">05</div>
+      <div class="service-icon">💅</div>
+      <h3 class="service-name">Nail Art</h3>
+      <p class="service-desc">Manicures, pedicures, gel extensions, and intricate nail art designs to express your style.</p>
+      <div class="service-price">From ₹299</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">06</div>
+      <div class="service-icon">🌿</div>
+      <h3 class="service-name">Spa & Wellness</h3>
+      <p class="service-desc">Head massages, body scrubs, and therapeutic spa treatments for complete relaxation and rejuvenation.</p>
+      <div class="service-price">From ₹699</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-image-side">
+    <div class="about-art">
+      <div class="about-art-text">NOIR</div>
+    </div>
+  </div>
+  <div class="about-content-side">
+    <div class="section-label reveal">Our Story</div>
+    <h2 class="section-title reveal"><em>Where the Sea</em><br>Meets Style</h2>
+    <p class="reveal">Nestled at the tip of India where three seas converge, Noir & Grace is Kanyakumari's premier destination for luxury beauty services. We blend international techniques with the warmth and artistry of the South.</p>
+    <p class="reveal">Our team of expert stylists and beauty professionals are dedicated to one thing — making you feel extraordinary, every single time you walk through our doors.</p>
+    <div class="about-stats reveal">
+      <div>
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+      <div>
+        <div class="stat-num">5K+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div>
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Expert Artists</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="section-label reveal">Portfolio</div>
+  <h2 class="section-title reveal">Our <em>Work</em></h2>
+  <div class="gallery-grid">
+    <div class="gallery-item g1">
+      <div class="gallery-inner">
+        <div class="gallery-placeholder">✂<br>Hair Transformations</div>
+        <div class="gallery-overlay">
+          <span class="gallery-label">Signature Cuts</span>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item g2">
+      <div class="gallery-inner">
+        <div class="gallery-placeholder">💄<br>Bridal Looks</div>
+        <div class="gallery-overlay">
+          <span class="gallery-label">Bridal Beauty</span>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item g3">
+      <div class="gallery-inner">
+        <div class="gallery-placeholder">🎨<br>Color Art</div>
+        <div class="gallery-overlay">
+          <span class="gallery-label">Hair Coloring</span>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item g4">
+      <div class="gallery-inner">
+        <div class="gallery-placeholder">✨<br>Skin Glow</div>
+        <div class="gallery-overlay">
+          <span class="gallery-label">Skincare</span>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item g5">
+      <div class="gallery-inner">
+        <div class="gallery-placeholder">💅<br>Nail Art</div>
+        <div class="gallery-overlay">
+          <span class="gallery-label">Nail Designs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-label reveal">Testimonials</div>
+  <h2 class="section-title reveal">What Our<br><em>Clients Say</em></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="testimonial-quote">"</div>
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">Absolutely stunning results! My bridal makeup was beyond what I imagined. Everyone at the wedding couldn't stop complimenting me.</p>
+      <div class="testimonial-author">— Priya Menon</div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="testimonial-quote">"</div>
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">Best hair color in Kanyakumari, hands down. The balayage was perfect and the team really listened to what I wanted.</p>
+      <div class="testimonial-author">— Kavitha R.</div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="testimonial-quote">"</div>
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">A true luxury experience. The ambiance, the service, and the results — everything was world-class. My go-to salon now.</p>
+      <div class="testimonial-author">— Deepa Krishnan</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-section" id="booking">
+  <div class="booking-bg"></div>
+  <div class="section-label reveal">Reservations</div>
+  <h2 class="section-title reveal">Book Your<br><em>Appointment</em></h2>
+  <p class="booking-desc reveal">Reserve your spot with our expert team. We'll take care of the rest.</p>
+  <div class="booking-form reveal">
+    <input type="text" placeholder="Your Name">
+    <input type="tel" placeholder="Phone Number">
+    <input type="date">
+    <select>
+      <option value="" disabled selected>Select Service</option>
+      <option>Hair Styling</option>
+      <option>Hair Coloring</option>
+      <option>Bridal Makeup</option>
+      <option>Facial & Skin Care</option>
+      <option>Nail Art</option>
+      <option>Spa & Wellness</option>
+    </select>
+    <select>
+      <option value="" disabled selected>Preferred Time</option>
+      <option>9:00 AM</option>
+      <option>10:00 AM</option>
+      <option>11:00 AM</option>
+      <option>12:00 PM</option>
+      <option>2:00 PM</option>
+      <option>3:00 PM</option>
+      <option>4:00 PM</option>
+      <option>5:00 PM</option>
+    </select>
+    <input type="text" placeholder="Special Requests (Optional)">
+  </div>
+  <button class="booking-submit reveal">Confirm Booking</button>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-info">
+    <div class="section-label reveal">Contact Us</div>
+    <h2 class="section-title reveal"><em>Find</em><br>Us Here</h2>
+    <h3>Address</h3>
+    <p>Main Road, Near Kanyakumari Temple,<br>Kanyakumari, Tamil Nadu — 629702</p>
+    <h3>Hours</h3>
+    <p>Monday – Saturday: 9:00 AM – 8:00 PM<br>Sunday: 10:00 AM – 6:00 PM</p>
+    <h3>Phone</h3>
+    <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+    <h3>Email</h3>
+    <p><a href="mailto:hello@noirandgrace.in">hello@noirandgrace.in</a></p>
+  </div>
+  <div>
+    <div class="map-placeholder reveal">
+      <div class="map-text">
+        <span class="map-pin">📍</span>
+        Kanyakumari, Tamil Nadu<br>
+        <small style="font-size:12px;letter-spacing:2px;color:rgba(201,168,76,0.3);">AT THE TIP OF INDIA</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Noir & Grace</div>
+  <div class="footer-copy">© 2025 Noir & Grace. All rights reserved. Kanyakumari.</div>
+  <div class="social-links">
+    <a href="#" title="Instagram">IG</a>
+    <a href="#" title="Facebook">FB</a>
+    <a href="#" title="WhatsApp">WA</a>
+  </div>
+</footer>
+
+<script>
+  // Custom Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger children
+  document.querySelectorAll('.services-grid, .testimonials-grid').forEach(grid => {
+    Array.from(grid.children).forEach((child, i) => {
+      child.style.transitionDelay = (i * 0.1) + 's';
+    });
+  });
+
+  // Booking form submit
+  document.querySelector('.booking-submit').addEventListener('click', function() {
+    this.textContent = 'BOOKED ✓';
+    this.style.background = '#2a5e2a';
+    this.style.color = '#fff';
+    setTimeout(() => {
+      this.textContent = 'CONFIRM BOOKING';
+      this.style.background = '';
+      this.style.color = '';
+    }, 3000);
+  });
+</script>
+</body>
+</html>
